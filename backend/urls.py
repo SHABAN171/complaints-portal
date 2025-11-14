@@ -1,0 +1,8 @@
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('api/users/', include('users.urls')),         # your login/register endpoints
+    path('api/complaints/', include('complaints.urls')) # protected routes
+]
