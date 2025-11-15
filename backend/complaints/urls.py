@@ -1,6 +1,6 @@
 from django.urls import path
-from .views import profile_view
+from . import views
 
 urlpatterns = [
-    path('profile/', profile_view, name='profile'),
+    path('', views.complaint_list, name='complaint-list'),
 ]

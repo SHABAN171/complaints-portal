@@ -1,15 +1,11 @@
-# complaints/views.py
-from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.response import Response
+from django.http import JsonResponse
 
-@api_view(['GET'])
-@permission_classes([IsAuthenticated])
-def profile_view(request):
-    user = request.user
-    return Response({
-        "id": user.id,
-        "username": user.username,
-        "email": user.email,
+def complaint_list(request):
+    return JsonResponse({
+        "message": "This is the Complaints API",
+        "complaints": [
+            {"id": 1, "title": "No water supply"},
+            {"id": 2, "title": "Street lights not working"}
+        ]
     })
 

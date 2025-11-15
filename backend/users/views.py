@@ -1,22 +1,10 @@
-# from django.shortcuts import render
+from django.http import JsonResponse
 
-# Create your views here.
-from rest_framework import generics, permissions
-from django.contrib.auth import get_user_model
-from .serializers import RegisterSerializer, UserSerializer
-from rest_framework.response import Response
-from rest_framework.views import APIView
-
-User = get_user_model()
-
-class RegisterView(generics.CreateAPIView):
-    queryset = User.objects.all()
-    serializer_class = RegisterSerializer
-    permission_classes = [permissions.AllowAny]
-
-class UserProfileView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
-
-    def get(self, request):
-        serializer = UserSerializer(request.user)
-        return Response(serializer.data)
+def user_list(request):
+    return JsonResponse({
+        "message": "This is the Users API",
+        "users": [
+            {"id": 1, "name": "Alice"},
+            {"id": 2, "name": "Bob"}
+        ]
+    })
